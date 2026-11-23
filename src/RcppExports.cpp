@@ -10,6 +10,17 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// fstconcat
+SEXP fstconcat(Rcpp::CharacterVector paths, Rcpp::String out_path);
+RcppExport SEXP _fst_fstconcat(SEXP pathsSEXP, SEXP out_pathSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< Rcpp::CharacterVector >::type paths(pathsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::String >::type out_path(out_pathSEXP);
+    rcpp_result_gen = Rcpp::wrap(fstconcat(paths, out_path));
+    return rcpp_result_gen;
+END_RCPP
+}
 // fststore
 SEXP fststore(Rcpp::String fileName, SEXP table, SEXP compression, SEXP uniformEncoding);
 RcppExport SEXP _fst_fststore(SEXP fileNameSEXP, SEXP tableSEXP, SEXP compressionSEXP, SEXP uniformEncodingSEXP) {
@@ -224,6 +235,7 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_fst_fstconcat", (DL_FUNC) &_fst_fstconcat, 2},
     {"_fst_fststore", (DL_FUNC) &_fst_fststore, 4},
     {"_fst_fstmetadata", (DL_FUNC) &_fst_fstmetadata, 1},
     {"_fst_fstretrieve", (DL_FUNC) &_fst_fstretrieve, 5},
